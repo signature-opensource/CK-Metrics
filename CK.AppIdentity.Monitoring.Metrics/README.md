@@ -97,7 +97,6 @@ FasterLog is ready, registers it, starts it, and disposes it on teardown.
 ```csharp
 // "Metrics": { "Mine": { "Name": "my-consumer" } }
 [PartyFeatureOption( "Mine", TypeActivation.Optional )]
-[Configuration<MyConsumerConfiguration>]
 public sealed class MyConsumerOption : IMetricsConsumerOption
 {
     readonly MyConsumerConfiguration _configuration;

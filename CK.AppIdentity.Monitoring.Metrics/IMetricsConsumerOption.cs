@@ -6,8 +6,7 @@ namespace CK.AppIdentity.Monitoring.Metrics;
 /// <summary>
 /// A consumer of the metrics: an option of the "Metrics" feature (<see cref="MetricsFeatureDriver"/>), declared in its
 /// section (<c>"Metrics": { "Csv": { ... } }</c>). A concrete option is decorated with
-/// <c>[PartyFeatureOption( "Name", TypeActivation.Optional )]</c> and its <c>[Configuration&lt;TModel&gt;]</c>: its
-/// constructor receives its model. Once the FasterLog is ready, the driver creates the consumer of each enabled option,
+/// <c>[PartyFeatureOption( "Name", TypeActivation.Optional )]</c>: its constructor receives its configuration model. Once the FasterLog is ready, the driver creates the consumer of each enabled option,
 /// registers it (<see cref="MetricsFeatureDriver.RegisterConsumer(IMetricsConsumer)"/>) and starts it; its teardown
 /// disposes them.
 /// </summary>

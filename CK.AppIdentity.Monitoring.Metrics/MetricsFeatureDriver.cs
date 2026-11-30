@@ -56,8 +56,7 @@ namespace CK.AppIdentity.Monitoring.Metrics;
 /// </code>
 /// </remarks>
 [PartyFeature( "Metrics", TypeActivation.Optional )]
-[Configuration<MetricsFeatureConfiguration>]
-public sealed class MetricsFeatureDriver : ApplicationIdentityFeatureDriver
+public sealed class MetricsFeatureDriver : ApplicationIdentityFeatureDriver<MetricsFeatureConfiguration>
 {
     /// <summary>
     /// Default relative path for FasterLog storage.
@@ -147,7 +146,7 @@ public sealed class MetricsFeatureDriver : ApplicationIdentityFeatureDriver
             context.Monitor.Trace( "MetricsFeatureDriver: the \"Metrics\" feature is not declared. Metrics not enabled." );
             return true;
         }
-        var configuration = GetModel<MetricsFeatureConfiguration>( party );
+        var configuration = GetModel( party );
         var resolvedPath = party.LocalFileStore.FolderPath.Combine( configuration.Path );
         int memoryPageCount = configuration.MemoryPageCount;
         _truncationIntervalMs = configuration.TruncationIntervalMs;

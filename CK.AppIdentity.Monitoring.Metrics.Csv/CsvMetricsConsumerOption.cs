@@ -17,7 +17,6 @@ namespace CK.AppIdentity.Monitoring.Metrics.Csv;
 /// starts it; its teardown disposes it.
 /// </summary>
 [PartyFeatureOption( "Csv", TypeActivation.Optional )]
-[Configuration<CsvMetricsConsumerConfiguration>]
 public sealed class CsvMetricsConsumerOption : IMetricsConsumerOption
 {
     /// <summary>

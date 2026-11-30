@@ -21,7 +21,6 @@ namespace CK.AppIdentity.Monitoring.Metrics.InfluxDb;
 /// the measurements are tagged with the domain, the environment and the party name of the root party.
 /// </summary>
 [PartyFeatureOption( "InfluxDb", TypeActivation.Optional )]
-[Configuration<InfluxDbConfiguration>]
 public sealed class InfluxDbMetricsConsumerOption : IMetricsConsumerOption
 {
     /// <summary>
