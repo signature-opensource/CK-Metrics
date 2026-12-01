@@ -16,7 +16,7 @@ namespace CK.AppIdentity.Monitoring.Metrics.Csv;
 /// registers it (the truncation of the log follows the slowest consumer, an unregistered iterator is an orphan) and
 /// starts it; its teardown disposes it.
 /// </summary>
-[PartyFeatureOption( "Csv", TypeActivation.Optional )]
+[PartyFeatureOption( "Csv" )]
 public sealed class CsvMetricsConsumerOption : IMetricsConsumerOption
 {
     /// <summary>

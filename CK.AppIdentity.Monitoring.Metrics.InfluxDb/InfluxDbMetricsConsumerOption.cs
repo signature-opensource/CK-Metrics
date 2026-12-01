@@ -20,7 +20,7 @@ namespace CK.AppIdentity.Monitoring.Metrics.InfluxDb;
 /// The values of the <see cref="InfluxDbConfiguration.Tags"/> are expanded (<see cref="Environment.ExpandEnvironmentVariables(string)"/>);
 /// the measurements are tagged with the domain, the environment and the party name of the root party.
 /// </summary>
-[PartyFeatureOption( "InfluxDb", TypeActivation.Optional )]
+[PartyFeatureOption( "InfluxDb" )]
 public sealed class InfluxDbMetricsConsumerOption : IMetricsConsumerOption
 {
     /// <summary>
