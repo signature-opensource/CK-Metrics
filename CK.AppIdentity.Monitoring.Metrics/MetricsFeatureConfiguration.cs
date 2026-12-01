@@ -9,7 +9,6 @@ namespace CK.AppIdentity.Monitoring.Metrics;
 /// </code>
 /// Its consumers are its options ("Csv", "InfluxDb"...: see <see cref="IMetricsConsumerOption"/>).
 /// </summary>
-[ConfigurationModel]
 public sealed class MetricsFeatureConfiguration : IConfigurationModel
 {
     /// <summary>

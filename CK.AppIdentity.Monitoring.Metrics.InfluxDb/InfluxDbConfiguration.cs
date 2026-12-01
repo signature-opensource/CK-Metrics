@@ -7,7 +7,6 @@ namespace CK.AppIdentity.Monitoring.Metrics.InfluxDb;
 /// (<see cref="InfluxDbMetricsConsumerOption"/>). <see cref="ServerUrl"/>, <see cref="Org"/> and <see cref="Bucket"/> are
 /// required; <see cref="Token"/> and <see cref="Password"/> are secrets.
 /// </summary>
-[ConfigurationModel]
 public sealed class InfluxDbConfiguration : IConfigurationModel
 {
     /// <summary>

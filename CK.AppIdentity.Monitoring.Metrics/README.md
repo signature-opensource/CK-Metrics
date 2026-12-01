@@ -107,8 +107,7 @@ public sealed class MyConsumerOption : IMetricsConsumerOption
         => new MyMetricsConsumer( log, _configuration.Name );
 }
 
-[ConfigurationModel]
-public sealed class MyConsumerConfiguration
+public sealed class MyConsumerConfiguration : IConfigurationModel
 {
     public string Name { get; init; } = "my-consumer";
 }
