@@ -13,7 +13,7 @@ This package provides:
 
 ```json
 {
-  "CK-AppIdentity": {
+  "AppIdentity": {
     "FullName": "MyDomain/$MyApp/#Dev",
     "Local": {
       "Metrics": {

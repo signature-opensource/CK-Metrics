@@ -49,11 +49,11 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir,
-                ["CK-AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
-                ["CK-AppIdentity:Local:Metrics:MemoryPageCount"] = "4",
-                ["CK-AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir,
+                ["AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
+                ["AppIdentity:Local:Metrics:MemoryPageCount"] = "4",
+                ["AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
             } )
             .Build();
 
@@ -79,7 +79,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -107,8 +107,8 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir
                 // No Local:Metrics configuration.
             } )
             .Build();
@@ -129,7 +129,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -152,10 +152,10 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir,
-                ["CK-AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
-                ["CK-AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir,
+                ["AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
+                ["AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
             } )
             .Build();
 
@@ -177,7 +177,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -207,11 +207,11 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir,
-                ["CK-AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
-                ["CK-AppIdentity:Local:Metrics:TruncationIntervalMs"] = "0",
-                ["CK-AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir,
+                ["AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
+                ["AppIdentity:Local:Metrics:TruncationIntervalMs"] = "0",
+                ["AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
             } )
             .Build();
 
@@ -234,7 +234,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -266,11 +266,11 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir,
-                ["CK-AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
-                ["CK-AppIdentity:Local:Metrics:TruncationIntervalMs"] = "0",
-                ["CK-AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir,
+                ["AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
+                ["AppIdentity:Local:Metrics:TruncationIntervalMs"] = "0",
+                ["AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
             } )
             .Build();
 
@@ -293,7 +293,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -327,11 +327,11 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir,
-                ["CK-AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
-                ["CK-AppIdentity:Local:Metrics:TruncationIntervalMs"] = "100",
-                ["CK-AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir,
+                ["AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
+                ["AppIdentity:Local:Metrics:TruncationIntervalMs"] = "100",
+                ["AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
             } )
             .Build();
 
@@ -354,7 +354,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -398,11 +398,11 @@ public class MetricsFeatureDriverTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection( new Dictionary<string, string?>
             {
-                ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-                ["CK-AppIdentity:StoreRootPath"] = testDir,
-                ["CK-AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
-                ["CK-AppIdentity:Local:Metrics:TruncationIntervalMs"] = "0",
-                ["CK-AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
+                ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+                ["AppIdentity:StoreRootPath"] = testDir,
+                ["AppIdentity:Local:Metrics:Path"] = "FasterLog/Metrics",
+                ["AppIdentity:Local:Metrics:TruncationIntervalMs"] = "0",
+                ["AppIdentity:Local:Metrics:HandlerWaitTimeoutMs"] = "5000"
             } )
             .Build();
 
@@ -425,7 +425,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
 
         var identityService = host.Services.GetRequiredService<ApplicationIdentityService>();

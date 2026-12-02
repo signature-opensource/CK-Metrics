@@ -10,7 +10,7 @@ The consumer is the "InfluxDb" option of the "Metrics" feature (`InfluxDbMetrics
 
 ```json
 {
-  "CK-AppIdentity": {
+  "AppIdentity": {
     "FullName": "MyDomain/$MyApp/#Dev",
     "Local": {
       "Metrics": {

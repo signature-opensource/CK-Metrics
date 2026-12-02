@@ -18,17 +18,17 @@ namespace CK.AppIdentity.Monitoring.Metrics.Csv.Tests;
 [TestFixture]
 public class CsvMetricsConsumerOptionTests
 {
-    // A host with the Metrics feature and the Csv option; the keys are the ones of "CK-AppIdentity:Local".
+    // A host with the Metrics feature and the Csv option; the keys are the ones of "AppIdentity:Local".
     static async Task<IHost> StartAsync( string testName, Dictionary<string, string?> local )
     {
         var testDir = Path.Combine( TestHelper.TestProjectFolder, "Logs", testName );
         if( Directory.Exists( testDir ) ) Directory.Delete( testDir, true );
         var values = new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
-            ["CK-AppIdentity:StoreRootPath"] = testDir
+            ["AppIdentity:FullName"] = "TestDomain/$TestApp/#Dev",
+            ["AppIdentity:StoreRootPath"] = testDir
         };
-        foreach( var (k, v) in local ) values[$"CK-AppIdentity:Local:{k}"] = v;
+        foreach( var (k, v) in local ) values[$"AppIdentity:Local:{k}"] = v;
 
         if( GrandOutput.Default != null )
         {
@@ -44,7 +44,7 @@ public class CsvMetricsConsumerOptionTests
         builder.Services.AddSingleton<IApplicationIdentityFeatureDriver>( sp => sp.GetRequiredService<MetricsFeatureDriver>() );
         builder.Services.AddPartyComponentDirectory();
         builder.Services.AddPartyComponentOptions( typeof( CsvMetricsConsumerOption ) );
-        var host = builder.AddApplicationIdentityServiceConfiguration().CKBuild();
+        var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
         await host.StartAsync();
         return host;
     }

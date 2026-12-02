@@ -34,7 +34,7 @@ model (`MetricsFeatureConfiguration`) and its consumers (its options: "Csv", "In
 
 ```json
 {
-  "CK-AppIdentity": {
+  "AppIdentity": {
     "FullName": "MyDomain/$MyApp/#Dev",
     "Local": {
       "Metrics": {

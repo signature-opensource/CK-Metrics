@@ -24,7 +24,7 @@ namespace CK.AppIdentity.Monitoring.Metrics;
 /// </para>
 /// <code>
 /// {
-///   "CK-AppIdentity": {
+///   "AppIdentity": {
 ///     "FullName": "MyDomain/$MyApp/#Dev",
 ///     "Local": {
 ///       "Metrics": {
