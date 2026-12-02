@@ -7,7 +7,8 @@ Integrates [CK.Monitoring.Metrics](../CK.Monitoring.Metrics/README.md) with
 
 This package provides:
 - **MetricsFeatureDriver**: An `ApplicationIdentityFeatureDriver` that owns the shared FasterLog instance (the optional
-  "Metrics" feature of the root party, its model `MetricsFeatureConfiguration`)
+  "Metrics" feature of the root party, its model `MetricsFeatureConfiguration`; a feature of the local parties only,
+  `LocalOnly = true`: a remote never has it)
 - **IMetricsConsumerOption**: A consumer is an option of the "Metrics" feature (`"Metrics": { "Csv": { ... } }`)
 - **IMetricsConsumer / MetricsConsumerBase**: Interfaces and base class for implementing metrics consumers
 - **Automatic path resolution**: FasterLog storage uses the application's `LocalFileStore`

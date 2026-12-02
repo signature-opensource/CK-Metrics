@@ -55,7 +55,7 @@ namespace CK.AppIdentity.Monitoring.Metrics;
 /// }
 /// </code>
 /// </remarks>
-[PartyFeature( "Metrics" )]
+[PartyFeature( "Metrics", LocalOnly = true )]
 public sealed class MetricsFeatureDriver : ApplicationIdentityFeatureDriver<MetricsFeatureConfiguration>
 {
     /// <summary>
