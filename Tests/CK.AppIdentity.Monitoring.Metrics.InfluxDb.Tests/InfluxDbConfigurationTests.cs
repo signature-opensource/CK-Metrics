@@ -26,7 +26,7 @@ public class InfluxDbConfigurationTests
         var c = Read( """{ "ServerUrl": "http://localhost:8086", "Org": "o", "Bucket": "b", "Token": "t", "Tags": { "host": "h" }, "FlushIntervalMs": 50 }""", Collector() );
         Assert.That( c, Is.Not.Null );
         Assert.That( c!.Name, Is.EqualTo( InfluxDbConfiguration.DefaultConsumerName ) );
-        Assert.That( c.Token, Is.EqualTo( "t" ) );
+        Assert.That( c.Token?.Value, Is.EqualTo( "t" ) );
         Assert.That( c.Tags, Is.EqualTo( new Dictionary<string, string> { ["host"] = "h" } ) );
         Assert.That( c.FlushIntervalMs, Is.EqualTo( 50 ) );
         Assert.That( c.UseGzip, Is.True, "The default." );

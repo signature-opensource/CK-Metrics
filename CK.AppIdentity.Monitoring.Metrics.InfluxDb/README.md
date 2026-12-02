@@ -5,7 +5,8 @@ Metrics consumer that posts measurements to InfluxDB v2.x using the line protoco
 ## Configuration
 
 The consumer is the "InfluxDb" option of the "Metrics" feature (`InfluxDbMetricsConsumerOption`), its model is
-`InfluxDbConfiguration`. `Token` and `Password` are secrets: their configuration is a handle (`{ "$SECRET": "<Name>" }`).
+`InfluxDbConfiguration`. `Token` and `Password` are secrets (`ConfigurationSecretValue` properties): their configuration is a handle
+(`{ "$SECRET": "<Name>" }`).
 
 ```json
 {

@@ -5,7 +5,8 @@ namespace CK.AppIdentity.Monitoring.Metrics.InfluxDb;
 /// <summary>
 /// Configuration for the InfluxDB metrics consumer: the model of the "InfluxDb" option of the "Metrics" feature
 /// (<see cref="InfluxDbMetricsConsumerOption"/>). <see cref="ServerUrl"/>, <see cref="Org"/> and <see cref="Bucket"/> are
-/// required; <see cref="Token"/> and <see cref="Password"/> are secrets.
+/// required; <see cref="Token"/> and <see cref="Password"/> are secrets (their type, <see cref="ConfigurationSecretValue"/>,
+/// says it).
 /// </summary>
 public sealed class InfluxDbConfiguration : IConfigurationModel
 {
@@ -40,8 +41,7 @@ public sealed class InfluxDbConfiguration : IConfigurationModel
     /// Gets or sets the API token for token-based authentication.
     /// When set, the consumer uses "Authorization: Token {token}" header.
     /// </summary>
-    [ConfigurationSecret]
-    public string? Token { get; set; }
+    public ConfigurationSecretValue? Token { get; set; }
 
     /// <summary>
     /// Gets or sets the username for basic authentication.
@@ -53,8 +53,7 @@ public sealed class InfluxDbConfiguration : IConfigurationModel
     /// Gets or sets the password for basic authentication.
     /// Use together with <see cref="Username"/> as an alternative to <see cref="Token"/>.
     /// </summary>
-    [ConfigurationSecret]
-    public string? Password { get; set; }
+    public ConfigurationSecretValue? Password { get; set; }
 
     /// <summary>
     /// Gets or sets whether to compress HTTP requests with gzip.

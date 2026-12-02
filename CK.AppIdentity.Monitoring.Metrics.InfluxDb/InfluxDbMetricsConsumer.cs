@@ -54,14 +54,17 @@ public sealed class InfluxDbMetricsConsumer : MetricsConsumerBase
 
     void ConfigureHttpClient()
     {
-        if( !string.IsNullOrEmpty( _config.Token ) )
+        // At run time, the handles of the secrets are resolved: they are values.
+        var token = _config.Token?.Value;
+        var password = _config.Password?.Value;
+        if( !string.IsNullOrEmpty( token ) )
         {
             _httpClient.DefaultRequestHeaders.Authorization =
-                new AuthenticationHeaderValue( "Token", _config.Token );
+                new AuthenticationHeaderValue( "Token", token );
         }
-        else if( !string.IsNullOrEmpty( _config.Username ) && !string.IsNullOrEmpty( _config.Password ) )
+        else if( !string.IsNullOrEmpty( _config.Username ) && !string.IsNullOrEmpty( password ) )
         {
-            var credentials = Convert.ToBase64String( Encoding.UTF8.GetBytes( $"{_config.Username}:{_config.Password}" ) );
+            var credentials = Convert.ToBase64String( Encoding.UTF8.GetBytes( $"{_config.Username}:{password}" ) );
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue( "Basic", credentials );
         }
