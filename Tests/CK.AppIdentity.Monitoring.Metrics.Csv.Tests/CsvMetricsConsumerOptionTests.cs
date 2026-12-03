@@ -44,7 +44,7 @@ public class CsvMetricsConsumerOptionTests
         builder.Services.AddSingleton<IApplicationIdentityFeatureDriver>( sp => sp.GetRequiredService<MetricsFeatureDriver>() );
         builder.Services.AddPartyComponentDirectory();
         builder.Services.AddPartyComponentOptions( typeof( CsvMetricsConsumerOption ) );
-        var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
         return host;
     }

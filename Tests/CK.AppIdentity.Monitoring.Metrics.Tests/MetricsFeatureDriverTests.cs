@@ -79,7 +79,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -129,7 +129,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -177,7 +177,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -234,7 +234,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -293,7 +293,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -354,7 +354,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var appIdentity = host.Services.GetRequiredService<ApplicationIdentityService>();
@@ -425,7 +425,7 @@ public class MetricsFeatureDriverTests
 
         builder.Services.AddPartyComponentDirectory();
 
-        using var host = builder.AddAppIdentityConfigurationForTests().AddApplicationIdentityServiceConfiguration().CKBuild();
+        using var host = builder.AddAppIdentityConfigurationForTests().CKBuild();
         await host.StartAsync();
 
         var identityService = host.Services.GetRequiredService<ApplicationIdentityService>();
