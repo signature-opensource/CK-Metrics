@@ -437,7 +437,7 @@ public class MetricsFeatureDriverTests
         // Add a dynamic remote - triggers SetupDynamicRemoteAsync.
         var remote = await identityService.AddRemoteAsync( TestHelper.Monitor, c =>
         {
-            c["PartyName"] = "DynamicRemote1";
+            c["DynamicRemote1:PartyName"] = "$DynamicRemote1";
         } );
         Assert.That( remote, Is.Not.Null );
 
