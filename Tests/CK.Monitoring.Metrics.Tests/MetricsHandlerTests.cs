@@ -71,11 +71,40 @@ public class MetricsHandlerTests
             }
         }
 
-        // Wait for entries to be written to FasterLog.
-        await Task.Delay( 1000, ct );
-        await log.CommitAsync( ct );
+        // Wait for the entries to be written to FasterLog: the metrics flow through the observable timer and the sink of
+        // the GrandOutput, a fixed delay is not enough on a loaded machine (a parallel build): read until every measure
+        // and every disposed meter is there, or a timeout.
+        var monitor = new ActivityMonitor( "TestMetricsLogDispatcher" );
+        List<(DateTime Time, string Text)> entries;
+        TestMetricsLogDispatcher dispatcher;
+        var limit = DateTime.UtcNow.AddSeconds( 30 );
+        do
+        {
+            await Task.Delay( 100, ct );
+            await log.CommitAsync( ct );
+            entries = ReadEntries( log );
+            // Parse entries using dispatcher.
+            dispatcher = new TestMetricsLogDispatcher();
+            foreach( var entry in entries )
+            {
+                dispatcher.Add( monitor, entry.Time, entry.Text );
+            }
+        }
+        while( (dispatcher.Measures.Count < meterCount * measureCount || dispatcher.DisposedMeters.Count < meterCount)
+               && DateTime.UtcNow < limit );
 
-        // Read entries from FasterLog.
+        // Verify entries were written.
+        entries.Count.ShouldBeGreaterThan( 0 );
+
+        // Verify dispatched entries.
+        dispatcher.NewMeters.Count.ShouldBe( meterCount );
+        dispatcher.Instruments.Count.ShouldBe( meterCount );
+        dispatcher.Measures.Count.ShouldBe( meterCount * measureCount );
+        dispatcher.DisposedMeters.Count.ShouldBe( meterCount );
+    }
+
+    static List<(DateTime Time, string Text)> ReadEntries( FasterLog log )
+    {
         var entries = new List<(DateTime Time, string Text)>();
         using var iter = log.Scan( 0, long.MaxValue );
         while( iter.GetNext( out var data, out var length, out _ ) )
@@ -84,23 +113,7 @@ public class MetricsHandlerTests
             var text = Encoding.ASCII.GetString( data, sizeof( long ), length - sizeof( long ) );
             entries.Add( (dateTime, text) );
         }
-
-        // Verify entries were written.
-        entries.Count.ShouldBeGreaterThan( 0 );
-
-        // Parse entries using dispatcher.
-        var dispatcher = new TestMetricsLogDispatcher();
-        var monitor = new ActivityMonitor( "TestMetricsLogDispatcher" );
-        foreach( var entry in entries )
-        {
-            dispatcher.Add( monitor, entry.Time, entry.Text );
-        }
-
-        // Verify dispatched entries.
-        dispatcher.NewMeters.Count.ShouldBe( meterCount );
-        dispatcher.Instruments.Count.ShouldBe( meterCount );
-        dispatcher.Measures.Count.ShouldBe( meterCount * measureCount );
-        dispatcher.DisposedMeters.Count.ShouldBe( meterCount );
+        return entries;
     }
 
     [Test]
