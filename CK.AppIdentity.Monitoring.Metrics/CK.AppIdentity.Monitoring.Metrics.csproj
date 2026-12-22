@@ -7,7 +7,7 @@
   <ItemGroup>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CK.AppIdentity" Version="4.0.2-0.configurator.0.ci.2" />
+    <PackageReference Include="CK.AppIdentity" Version="4.0.2-0.configurator.0.ci.7" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Monitoring.Metrics\CK.Monitoring.Metrics.csproj" />
