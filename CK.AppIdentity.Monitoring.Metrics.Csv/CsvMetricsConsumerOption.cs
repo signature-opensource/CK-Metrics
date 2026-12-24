@@ -45,6 +45,7 @@ public sealed class CsvMetricsConsumerOption : IMetricsConsumerOption
 /// <summary>
 /// The configuration of the "Csv" option of the "Metrics" feature (<see cref="CsvMetricsConsumerOption"/>).
 /// </summary>
+[ConfigurationModel]
 public sealed class CsvMetricsConsumerConfiguration : IConfigurationModel
 {
     /// <summary>

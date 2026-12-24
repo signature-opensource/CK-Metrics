@@ -8,6 +8,7 @@ namespace CK.AppIdentity.Monitoring.Metrics.InfluxDb;
 /// required; <see cref="Token"/> and <see cref="Password"/> are secrets (their type, <see cref="ConfigurationSecretValue"/>,
 /// says it).
 /// </summary>
+[ConfigurationModel]
 public sealed class InfluxDbConfiguration : IConfigurationModel
 {
     /// <summary>
